@@ -1423,3 +1423,8 @@ depan).
   Attempt sebelum waktu mulai tidak dihitung; paketnya sendiri tetap bisa dibuka dari katalog seperti biasa.
 - Alternatif ditolak: kode afiliasi = kode kelas (siswa yang hanya ingin diskon jadi terpantau tanpa persetujuan);
   role baru `teacher` di enum (guru juga perlu bisa mengerjakan soal sebagai user biasa).
+
+## 2026-12-03 — Mayar ditolak, pembayaran kembali ke DOKU
+- Pengajuan akun Mayar ditolak → DOKU Checkout (Production, aktif sejak 2026-10-19) jadi satu-satunya gateway.
+- `activeProvider()` tanpa env: DOKU → Xendit → Midtrans → manual; Mayar hanya bila `PAYMENT_PROVIDER=mayar` eksplisit.
+- Kode Mayar tidak dihapus: dipakai untuk sinkron order `PTY-` yang mungkin sudah dibuat saat uji.

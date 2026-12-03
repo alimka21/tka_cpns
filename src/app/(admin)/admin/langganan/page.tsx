@@ -74,13 +74,13 @@ export default async function AdminLanggananPage() {
       <p className="-mb-4 text-sm">
         Penyedia pembayaran aktif: <strong>{PROVIDER_LABEL[provider]}</strong>{" "}
         <span className="text-muted-foreground">
-          (env PAYMENT_PROVIDER = mayar / doku / manual; kosong → Mayar lalu DOKU bila mode Produksi, selain itu QRIS manual). Mode Sandbox: hanya admin & email di
+          (env PAYMENT_PROVIDER = doku / manual; kosong → DOKU bila mode Produksi, selain itu QRIS manual). Mode Sandbox: hanya admin & email di
           PAYMENT_TEST_EMAILS yang bisa membayar.
         </span>
       </p>
-      {provider !== "doku" && provider !== "mayar" && provider !== "manual" && (
+      {provider !== "doku" && provider !== "manual" && (
         <p className="rounded-lg border border-warning/50 bg-warning-soft px-4 py-3 text-sm text-warning-strong">
-          Pembayaran saat ini memakai {PROVIDER_LABEL[provider]}. Untuk memakai Mayar, isi env <strong>PAYMENT_PROVIDER=mayar</strong> di hPanel lalu
+          Pembayaran saat ini memakai {PROVIDER_LABEL[provider]}. Untuk memakai DOKU, isi env <strong>PAYMENT_PROVIDER=doku</strong> di hPanel lalu
           redeploy.
         </p>
       )}

@@ -161,7 +161,9 @@ Ada dua cara, pilih salah satu dan **konsisten pakai itu terus**:
   untuk migrasi selanjutnya juga (generate SQL-nya, bersihkan penanda,
   paste ke phpMyAdmin).
 
-## 8e. Pembayaran Mayar (Premium) — penyedia utama sejak 2026-11-13
+## 8e. Pembayaran Mayar (Premium) — TIDAK DIPAKAI (pengajuan Mayar ditolak, 2026-12-03)
+
+> Penyedia aktif kembali **DOKU** (lihat §8 DOKU). Langkah di bawah hanya arsip.
 
 1. Sandbox dulu: daftar di https://web.mayar.io → Integration → API Keys → buat key **Read & Write**.
 2. Env hPanel: `PAYMENT_PROVIDER=mayar`, `MAYAR_API_KEY=<key>`, `MAYAR_SANDBOX=true`,

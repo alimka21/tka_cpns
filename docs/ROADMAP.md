@@ -11,6 +11,8 @@
   (DECISIONS 2026-11-26). Deploy: **wajib `npm run prod:migrate` (0027)**.
 - **2026-11-13: Afiliasi Guru** (branch `feat/afiliasi-guru`) — `/admin/afiliasi`, `/afiliasi`, diskon 5% & komisi
   30% pembelian pertama, referal siswa dimatikan (DECISIONS). Deploy: **wajib `npm run prod:migrate` (0026)**.
+- **2026-12-03: Mayar ditolak → kembali fokus DOKU.** Auto-pilih penyedia kini DOKU → Xendit → Midtrans
+  (Mayar dikeluarkan). Produksi: set `PAYMENT_PROVIDER=doku` (atau hapus env itu) + hapus env `MAYAR_*` di hPanel, redeploy.
 - **2026-11-13: Mayar dipasang** (`PAYMENT_PROVIDER=mayar`, Headless API V2) menggantikan DOKU
   karena kendala DOKU. Menunggu pemilik produk: isi env Mayar (sandbox dulu), pasang URL webhook, uji
   transaksi, lalu key produksi — WORKFLOW §8e. Kode DOKU tetap untuk order lama.

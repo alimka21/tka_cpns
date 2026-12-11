@@ -5,6 +5,10 @@
 **Scope: TKA sekolah saja (SD/SMP/SMA), CPNS dihapus 2026-09-24.**
 
 **Ringkasan per 2026-10-22 (baca ini dulu):**
+- **2026-12-11: Halaman SNBT - UTBK** (branch `feat/snbt`) — `/snbt` publik (struktur 7 subtes dari
+  Framework UTBK SNPMB di `src/lib/snbt.ts`, pemetaan TKA → SNBT, FAQ), link di navbar & footer publik,
+  sitemap, menu + kartu dashboard khusus akun SMA (dan admin). Fitur latihan/tryout SNBT belum ada
+  (ditandai "Segera hadir").
 - **2026-11-26: Kelas Guru** (branch `feat/kelas-guru`) — `/guru` (aktifkan akun guru, buat kelas),
   `/guru/kelas/[id]` (siswa, tugas paket tes, kelemahan kelas, pengaturan), `/guru/kelas/[id]/siswa/[userId]`,
   `/kelas` (siswa gabung pakai kode), `/gabung/[kode]`, daftar "Guru terdaftar" di `/admin/afiliasi`

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "daily", priority: 1 },
     ...materi,
+    { url: absoluteUrl("/snbt"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/syarat"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/privasi"), changeFrequency: "yearly", priority: 0.2 },
   ];

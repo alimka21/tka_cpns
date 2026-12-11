@@ -81,6 +81,18 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         />
       )}
 
+      {jenjang === "SMA" && (
+        <section className="surface-card flex flex-col gap-4 border-primary/30 bg-primary-soft/40 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-bold">Persiapan UTBK-SNBT</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Sudah TKA? Kenali 7 subtes SNBT dan mulai siapkan diri masuk PTN.</p>
+          </div>
+          <Button variant="cta" nativeButton={false} render={<Link href="/snbt" />}>
+            SNBT - UTBK <ArrowRight aria-hidden />
+          </Button>
+        </section>
+      )}
+
       <section aria-labelledby="paket-heading" className="flex flex-col gap-5">
         <div>
           <h2 id="paket-heading" className="text-xl font-bold">

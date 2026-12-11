@@ -17,23 +17,24 @@ const baseNav = [
   { href: "/pengaturan", label: "Pengaturan" },
 ];
 
-type Props = { name: string; subtitle: string; isAdmin?: boolean; isAffiliate?: boolean; isTeacher?: boolean };
+type Props = { name: string; subtitle: string; isAdmin?: boolean; isAffiliate?: boolean; isTeacher?: boolean; showSnbt?: boolean };
 
-/** Siswa: menu Kelas (gabung kelas guru). Guru: menu Guru (+ Afiliasi bila guru afiliasi). */
-function buildNav({ isAdmin, isAffiliate, isTeacher }: Omit<Props, "name" | "subtitle">) {
+/** Siswa: menu Kelas (gabung kelas guru). Guru: menu Guru (+ Afiliasi bila guru afiliasi). Akun SMA: menu SNBT - UTBK. */
+function buildNav({ isAdmin, isAffiliate, isTeacher, showSnbt }: Omit<Props, "name" | "subtitle">) {
   const [dashboard, ...rest] = baseNav;
   const settings = rest.pop()!;
   const premium = rest.pop()!;
   const items = [dashboard, ...(isTeacher ? [{ href: "/guru", label: "Guru" }] : []), ...rest, ...(isTeacher ? [] : [{ href: "/kelas", label: "Kelas" }])];
+  if (showSnbt) items.push({ href: "/snbt", label: "SNBT - UTBK" });
   if (isAffiliate) items.push({ href: "/afiliasi", label: "Afiliasi" });
   items.push(premium, settings);
   if (isAdmin) items.push({ href: "/admin", label: "Panel Admin" });
   return items;
 }
 
-export function StudentHeader({ name, subtitle, isAdmin, isAffiliate, isTeacher }: Props) {
+export function StudentHeader({ name, subtitle, isAdmin, isAffiliate, isTeacher, showSnbt }: Props) {
   const pathname = usePathname();
-  const navItems = buildNav({ isAdmin, isAffiliate, isTeacher });
+  const navItems = buildNav({ isAdmin, isAffiliate, isTeacher, showSnbt });
   // Menu mobile terbuka untuk path tertentu saja — otomatis tertutup saat pindah halaman.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;

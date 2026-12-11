@@ -13,9 +13,10 @@ const NAV: [string, string][] = [
   ["#jenjang", "Jenjang"],
   ["#paket", "Paket"],
   ["#faq", "FAQ"],
+  ["/snbt", "SNBT - UTBK"],
 ];
 
-/** `onLanding`: tautan anchor di halaman yang sama; selain itu menuju bagian di beranda. */
+/** `onLanding`: tautan anchor di halaman yang sama; selain itu menuju bagian di beranda. Entri berawalan "/" = halaman lain. */
 export function PublicHeader({ onLanding = false }: { onLanding?: boolean }) {
   return (
     <header className="sticky top-0 z-50 border-b bg-card/90 backdrop-blur">
@@ -25,7 +26,7 @@ export function PublicHeader({ onLanding = false }: { onLanding?: boolean }) {
           {NAV.map(([hash, label]) => (
             <a
               key={hash}
-              href={onLanding ? hash : `/${hash}`}
+              href={hash.startsWith("/") ? hash : onLanding ? hash : `/${hash}`}
               className="rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
             >
               {label}
@@ -104,6 +105,9 @@ export function PublicFooter() {
           © {new Date().getFullYear()} {SITE_NAME}
         </p>
         <nav aria-label="Tautan legal" className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link href="/snbt" className="hover:text-foreground">
+            SNBT - UTBK
+          </Link>
           <Link href="/syarat" className="hover:text-foreground">
             Syarat & Ketentuan
           </Link>

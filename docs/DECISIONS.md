@@ -1428,3 +1428,15 @@ depan).
 - Pengajuan akun Mayar ditolak → DOKU Checkout (Production, aktif sejak 2026-10-19) jadi satu-satunya gateway.
 - `activeProvider()` tanpa env: DOKU → Xendit → Midtrans → manual; Mayar hanya bila `PAYMENT_PROVIDER=mayar` eksplisit.
 - Kode Mayar tidak dihapus: dipakai untuk sinkron order `PTY-` yang mungkin sudah dibuat saat uji.
+
+## 2026-12-12 — Skor tryout SNBT: skala 200–1000, bobot soal 1 − p
+- UTBK resmi memakai IRT dan tidak merilis skala/bobot (framework SNPMB 2026 tanpa aturan skor). Tryout kita
+  hanya **estimasi**; wajib tampil "Skor estimasi, bukan skor resmi UTBK" di halaman hasil.
+- Skor per subtes 200–1000; skor akhir = **rata-rata 7 subtes** (bukan jumlah), sesuai cara siswa membaca skor UTBK.
+- Bobot soal = 1 − p (p = proporsi benar). Skor subtes = 200 + 800 × (Σ bobot soal benar ÷ Σ bobot semua soal).
+  Soal kosong/salah = 0, tanpa nilai minus.
+- Bobot awal dari label kesulitan admin (mudah/sedang/sulit) sampai soal dijawab ≥ 30 peserta; setelah itu bobot
+  dikalibrasi ulang berkala dan skor tryout lama dihitung ulang (skor = turunan, bukan nilai beku).
+- Struktur & durasi tryout mengikuti framework resmi (`src/lib/snbt.ts`: 160 soal, 195 menit, urutan TPS → Literasi).
+- Alternatif ditolak: IRT penuh 2PL/3PL (butuh ratusan respons per soal, data belum ada); skor benar-salah polos
+  (tidak mencerminkan UTBK, soal sulit dan mudah sama nilainya).

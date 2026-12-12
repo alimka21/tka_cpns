@@ -290,6 +290,14 @@ asal (tanpa FK; soal asal boleh dihapus).
   Selesai = attempt `submitted` paket itu dengan `started_at >= starts_at` dan `submitted_at <= due_at`
   (dihitung saat dibaca, tidak disimpan).
 
+## Grup: Tryout SNBT — **rencana** (DECISIONS 2026-12-12)
+- Subtes SNBT (PU, PPU, PBM, PK, LBI, LBE, PM) dari `src/lib/snbt.ts`; durasi & jumlah soal per subtes mengikuti itu.
+- Per soal perlu: `difficulty` (label admin) + statistik `answered_count`, `correct_count` → p = benar ÷ dijawab.
+- Bobot = 1 − p bila `answered_count ≥ 30`; selain itu dari label: mudah 0,3 · sedang 0,5 · sulit 0,8.
+- Skor subtes = 200 + 800 × (Σ bobot benar ÷ Σ bobot semua soal subtes); skor akhir = rata-rata 7 subtes.
+- Timer per subtes dari server (`started_at`/`ends_at` per subtes), subtes berurutan, tidak bisa kembali ke subtes sebelumnya.
+- Skor disimpan sebagai cache; job kalibrasi menghitung ulang bobot & skor lama.
+
 ## Enum penting
 
 - Aturan skor (satu-satunya, semua bentuk): benar penuh = +1 atau

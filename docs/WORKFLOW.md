@@ -515,10 +515,3 @@ Branch `feat/utm-attribution`. Migrasi 0024 (`user_attribution`) & 0025 (`lead_m
 
 Link kampanye: `https://pakartka.com/materi/<slug>?utm_source=instagram&utm_medium=dm&utm_campaign=<kata-kunci>&utm_content=file`
 (nilai huruf kecil, angka, `-`, `_`, maks 64 karakter; selain itu diabaikan).
-
-## 16. Kampus TKA — login dengan akun Pakar (2026-12-13)
-1. Buat rahasia bersama: `openssl rand -hex 32`.
-2. hPanel → Pakar TKA → env `KAMPUS_URL=https://kampus.pakartka.com`, `KAMPUS_SSO_SECRET=<rahasia>` → redeploy.
-3. Isi rahasia yang **sama persis** di env aplikasi Kampus TKA (`PAKAR_SSO_SECRET`).
-4. Cek: buka `https://pakartka.com/ke-kampus` saat login → harus sampai di Kampus dalam keadaan masuk.
-   404 = env belum terisi. Detail: DECISIONS 2026-12-13.

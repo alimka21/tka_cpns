@@ -5,9 +5,6 @@
 **Scope: TKA sekolah saja (SD/SMP/SMA), CPNS dihapus 2026-09-24.**
 
 **Ringkasan per 2026-10-22 (baca ini dulu):**
-- **2026-12-13: Jembatan login Kampus TKA** — `/ke-kampus` membuat token sekali pakai untuk
-  `kampus.pakartka.com` (`src/lib/kampus-sso.ts`, DECISIONS 2026-12-13, WORKFLOW §16). Sisi Kampus dikerjakan
-  di repo `kampus-tka` (`INSTRUKSI-PUBLIK-DAN-LOGIN-PAKAR.md`).
 - **2026-12-13: Layar pilih produk "PAKAR TRYOUT"** (branch `feat/snbt`) — beranda `/` menampilkan pilihan
   TKA (tetap di beranda) atau SNBT - UTBK (ke `/snbt`) bagi pengunjung tanpa cookie `pt_product`
   (`src/components/landing/product-picker.tsx`, `src/lib/product.ts`); pilihan diingat 1 tahun.

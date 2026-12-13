@@ -1441,14 +1441,8 @@ depan).
 - Alternatif ditolak: IRT penuh 2PL/3PL (butuh ratusan respons per soal, data belum ada); skor benar-salah polos
   (tidak mencerminkan UTBK, soal sulit dan mudah sama nilainya).
 
-## 2026-12-13 — Login Kampus TKA memakai akun Pakar TKA (token sekali pakai, bukan cookie bersama)
-- Kampus TKA (`kampus.pakartka.com`) = aplikasi terpisah (Express + SQLite, repo `kampus-tka`), publik tanpa login;
-  login opsional "Masuk dengan akun Pakar TKA" hanya untuk menyimpan progres lintas perangkat.
-- Alur: Kampus → `https://pakartka.com/ke-kampus?ke=/path` → (login bila perlu) → JWT HS256 berumur 120 detik
-  (`src/lib/kampus-sso.ts`, klaim `iss=pakartka`, `aud=kampus-tka`, `sub`, `name`, `jenjang`, `jti`) →
-  `<KAMPUS_URL>/auth/pakar?token=…&ke=…`. Kampus memverifikasi, menolak `jti` ganda, lalu membuat sesinya sendiri.
-- Role tidak dikirim: admin Pakar bukan admin Kampus. `ke` selalu path relatif; host tujuan hanya dari env `KAMPUS_URL`.
-- Alternatif ditolak: `crossSubDomainCookies` Better Auth (`.pakartka.com`) — semua siswa ter-logout sekali saat
-  domain cookie berubah, dan cookie sesi Pakar terkirim ke setiap subdomain; menggabungkan Kampus ke repo ini
-  (tulis ulang total, stack berbeda).
-- Nonaktif (404) bila `KAMPUS_URL`/`KAMPUS_SSO_SECRET` kosong.
+## 2026-12-13 — Kampus TKA tanpa login sama sekali (membatalkan jembatan login Pakar)
+- Pemilik memutuskan Kampus TKA (`kampus.pakartka.com`) murni publik: tidak ada login siswa, termasuk
+  "Masuk dengan akun Pakar TKA". Progres siswa hanya di browser. Akun Pakar dan Kampus tidak terhubung.
+- Route `/ke-kampus` dan `src/lib/kampus-sso.ts` dihapus; env `KAMPUS_URL`/`KAMPUS_SSO_SECRET` tidak dipakai.
+- Kampus tetap mengarahkan siswa ke Pakar TKA lewat tautan biasa (`settings.pakar_url` di Kampus).

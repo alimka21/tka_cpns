@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AtSign, CircleCheck, Eye, EyeOff, Gift, Info, Lock, Mail, Phone, School, TriangleAlert, User, type LucideIcon } from "lucide-react";
 import { InAppBrowserNotice } from "@/components/auth/in-app-browser-notice";
-import { Logo } from "@/components/brand/logo";
 import { UtmLink } from "@/components/landing/utm-link";
 import { JenjangPicker } from "@/components/profile/jenjang-picker";
 import { ProvinceSelect } from "@/components/profile/province-select";
@@ -59,7 +58,7 @@ const copy = {
   },
   signup: {
     title: "Buat Akun Baru",
-    subtitle: "Daftar gratis untuk mulai latihan TKA dan lihat analisis kelemahanmu.",
+    subtitle: "Daftar gratis untuk mulai latihan tryout dan lihat analisis kelemahanmu.",
     submit: "Daftar Sekarang",
     switchText: "Sudah punya akun?",
     switchLabel: "Masuk",
@@ -171,7 +170,6 @@ export function AuthForm({
   return (
     <div className="surface-card p-6 shadow-lg sm:p-8">
       <div className="flex flex-col items-center gap-4 text-center">
-        <Logo />
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{c.title}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{c.subtitle}</p>

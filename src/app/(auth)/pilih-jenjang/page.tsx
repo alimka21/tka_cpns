@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Logo } from "@/components/brand/logo";
 import { OnboardingForm } from "@/components/profile/onboarding-form";
 import { formatPhone } from "@/lib/identity";
 import { safeRedirectPath } from "@/lib/redirect";
@@ -22,7 +21,6 @@ export default async function PilihJenjangPage({ searchParams }: PageProps<"/pil
   return (
     <div className="surface-card flex flex-col gap-6 p-6 shadow-lg sm:p-8">
       <div className="flex flex-col items-center gap-4 text-center">
-        <Logo />
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Lengkapi profilmu</h1>
           <p className="mt-1 text-sm text-muted-foreground">

@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Info, Lock, Mail, MailCheck } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +17,6 @@ export const RESET_PAGE = "/atur-ulang-kata-sandi";
 function Header({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <Logo />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
@@ -78,7 +76,6 @@ export function ForgotPasswordForm({ children }: { children?: React.ReactNode })
   if (sentTo) {
     return (
       <div className="surface-card flex flex-col items-center gap-5 p-6 text-center shadow-lg sm:p-8">
-        <Logo />
         <span className="flex size-14 items-center justify-center rounded-full bg-success-soft text-success-strong">
           <MailCheck className="size-7" aria-hidden />
         </span>
@@ -244,7 +241,6 @@ export function ResetPasswordForm({ token }: { token: string }) {
 export function InvalidResetLink() {
   return (
     <div className="surface-card flex flex-col items-center gap-5 p-6 text-center shadow-lg sm:p-8">
-      <Logo />
       <div>
         <h1 className="text-xl font-bold">Tautan tidak berlaku</h1>
         <p className="mt-2 text-sm text-muted-foreground">

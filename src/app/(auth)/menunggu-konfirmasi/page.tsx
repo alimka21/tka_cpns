@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Clock, XCircle } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { Logo } from "@/components/brand/logo";
 import { visibleEmail } from "@/lib/identity";
 import { getSession, homeFor } from "@/server/auth/session";
 
@@ -17,7 +16,6 @@ export default async function MenungguKonfirmasiPage() {
 
   return (
     <div className="surface-card flex flex-col items-center gap-5 p-6 text-center shadow-lg sm:p-8">
-      <Logo />
       <span className={`flex size-14 items-center justify-center rounded-full ${rejected ? "bg-destructive-soft text-destructive" : "bg-warning-soft text-warning-strong"}`}>
         {rejected ? <XCircle className="size-7" aria-hidden /> : <Clock className="size-7" aria-hidden />}
       </span>

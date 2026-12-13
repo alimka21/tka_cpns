@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { robots: { index: false, follow: true } };
 
@@ -22,7 +21,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </main>
       <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 pb-6 text-xs text-muted-foreground">
         <span>
-          © {new Date().getFullYear()} {SITE_NAME}
+          © {new Date().getFullYear()} Pakar Tryout
         </span>
         <Link href="/syarat" className="hover:text-foreground">
           Syarat & Ketentuan

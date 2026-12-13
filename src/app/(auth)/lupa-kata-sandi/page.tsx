@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { KeyRound } from "lucide-react";
 import { AdminWhatsAppHelp } from "@/components/auth/admin-whatsapp-help";
 import { ForgotPasswordForm } from "@/components/auth/password-reset-forms";
-import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { getSession, homeFor } from "@/server/auth/session";
 import { getSetting } from "@/server/services/app-settings";
@@ -22,7 +21,6 @@ export default async function LupaKataSandiPage() {
   // SMTP belum diisi (WORKFLOW §10) → arahkan ke admin.
   return (
     <div className="surface-card flex flex-col items-center gap-5 p-6 text-center shadow-lg sm:p-8">
-      <Logo />
       <span className="flex size-14 items-center justify-center rounded-full bg-primary-soft text-primary">
         <KeyRound className="size-7" aria-hidden />
       </span>

@@ -34,3 +34,12 @@ export function BrandMark({ className, priority }: { className?: string; priorit
 export function BrandLockup({ className }: { className?: string }) {
   return <Image src="/brand/pakar-tka-logo.png" alt={SITE_NAME} width={1200} height={663} className={className} />;
 }
+
+/** Logo payung "PAKAR TRYOUT" (TKA + UTBK) — header peserta SMA. Aset: public/brand/pakar-tryout-logo.png. */
+export function TryoutLogo({ href = "/", className, priority }: Omit<Props, "caption">) {
+  return (
+    <Link href={href} aria-label="Pakar Tryout — beranda" className={cn("flex items-center rounded-lg", className)}>
+      <Image src="/brand/pakar-tryout-logo.png" alt="" width={1057} height={469} priority={priority} className="h-9 w-auto mix-blend-multiply sm:h-10" />
+    </Link>
+  );
+}

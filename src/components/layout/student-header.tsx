@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { Logo } from "@/components/brand/logo";
+import { Logo, TryoutLogo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 const baseNav = [
@@ -49,7 +49,8 @@ export function StudentHeader({ name, subtitle, isAdmin, isAffiliate, isTeacher,
   return (
     <header className="sticky top-0 z-40 border-b bg-card/90 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
-        <Logo href="/dashboard" />
+        {/* SMA (TKA + SNBT) memakai logo payung Pakar Tryout; SD/SMP tetap Pakar TKA. */}
+        {showSnbt ? <TryoutLogo href="/dashboard" /> : <Logo href="/dashboard" />}
         <nav aria-label="Menu utama" className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);

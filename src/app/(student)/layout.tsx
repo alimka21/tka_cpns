@@ -13,13 +13,14 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const teacher = user.role === "admin" ? null : await teacherInfo(Number(user.id));
   const subtitle =
     user.role === "admin" ? "Admin" : teacher?.affiliateActive ? "Guru Afiliasi" : teacher?.isTeacher ? "Guru" : `Siswa · ${user.jenjang ?? "-"}`;
+  const showSnbt = user.role === "admin" || user.jenjang === "SMA";
   return (
     <div className="flex flex-1 flex-col">
-      <StudentHeader name={user.name} subtitle={subtitle} isAdmin={user.role === "admin"} isAffiliate={Boolean(teacher?.hasAffiliate)} isTeacher={Boolean(teacher?.isTeacher)} showSnbt={user.role === "admin" || user.jenjang === "SMA"} />
+      <StudentHeader name={user.name} subtitle={subtitle} isAdmin={user.role === "admin"} isAffiliate={Boolean(teacher?.hasAffiliate)} isTeacher={Boolean(teacher?.isTeacher)} showSnbt={showSnbt} />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">{children}</main>
       <footer className="border-t bg-card">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+          <span>© {new Date().getFullYear()} {showSnbt ? "Pakar Tryout" : SITE_NAME}</span>
           <span className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/" className="hover:text-foreground">
               Beranda

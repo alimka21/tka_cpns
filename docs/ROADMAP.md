@@ -5,6 +5,9 @@
 **Scope: TKA sekolah saja (SD/SMP/SMA), CPNS dihapus 2026-09-24.**
 
 **Ringkasan per 2026-10-22 (baca ini dulu):**
+- **2026-12-13: Layar pilih produk "PAKAR TRYOUT"** (branch `feat/snbt`) — beranda `/` menampilkan pilihan
+  TKA (tetap di beranda) atau SNBT - UTBK (ke `/snbt`) bagi pengunjung tanpa cookie `pt_product`
+  (`src/components/landing/product-picker.tsx`, `src/lib/product.ts`); pilihan diingat 1 tahun.
 - **2026-12-11: Halaman SNBT - UTBK** (branch `feat/snbt`) — `/snbt` publik (struktur 7 subtes dari
   Framework UTBK SNPMB di `src/lib/snbt.ts`, pemetaan TKA → SNBT, FAQ), link di navbar & footer publik,
   sitemap, menu + kartu dashboard khusus akun SMA (dan admin). Fitur latihan/tryout SNBT belum ada

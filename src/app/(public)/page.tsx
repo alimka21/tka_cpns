@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,10 +19,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PlanComparison } from "@/components/landing/plan-comparison";
+import { ProductPicker } from "@/components/landing/product-picker";
 import { PublicFooter, PublicHeader } from "@/components/landing/public-shell";
 import { UtmLink } from "@/components/landing/utm-link";
 import { faqLd, JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
+import { PRODUCT_COOKIE } from "@/lib/product";
 import { jenjangPath } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -154,8 +157,11 @@ const steps = [
 
 export default async function LandingPage() {
   const { testimonials, plan, stats } = await getLandingData();
+  // Layar pilih produk (TKA / SNBT) hanya untuk pengunjung yang belum pernah memilih.
+  const showProductPicker = !(await cookies()).has(PRODUCT_COOKIE);
   return (
     <div className="flex flex-1 flex-col bg-card">
+      {showProductPicker && <ProductPicker />}
       <JsonLd data={landingLd(plan)} />
       <JsonLd data={faqLd(faqs)} />
       <PublicHeader onLanding />

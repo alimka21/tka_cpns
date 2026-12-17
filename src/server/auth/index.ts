@@ -11,7 +11,7 @@ import { db } from "@/server/db";
 import { accounts, sessions, users, verifications } from "@/server/db/schema";
 import { PLACEHOLDER_EMAIL_DOMAIN, isPlaceholderEmail, looksLikePhone, normalizePhone, requiredPhoneSchema, usernameSchema } from "@/lib/identity";
 import { provinceSchema, schoolNameSchema } from "@/lib/provinces";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, withScheme } from "@/lib/site";
 import { normalizeReferralCode } from "@/lib/referral";
 import { ATTRIBUTION_COOKIE } from "@/lib/attribution";
 import { getSetting } from "@/server/services/app-settings";
@@ -31,6 +31,8 @@ export type Role = (typeof ROLES)[number];
 
 export const auth = betterAuth({
   appName: SITE_NAME,
+  // Env yang hanya berisi hostname diberi "https://" agar URL dasar auth valid.
+  baseURL: withScheme(process.env.BETTER_AUTH_URL),
   database: drizzleAdapter(db, {
     provider: "mysql",
     schema: { user: users, session: sessions, account: accounts, verification: verifications },
